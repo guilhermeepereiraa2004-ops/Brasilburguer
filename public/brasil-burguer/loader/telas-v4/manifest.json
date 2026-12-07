@@ -1,0 +1,82 @@
+[
+  {
+    "name": "vertical-alta",
+    "width": 460,
+    "height": 1280,
+    "ratio": 0.359375,
+    "minRatio": 0.25,
+    "maxRatio": 0.42389562394532926,
+    "side": 288,
+    "src": "/brasil-burguer/loader/telas-v4/vertical-alta.mp4"
+  },
+  {
+    "name": "vertical",
+    "width": 640,
+    "height": 1280,
+    "ratio": 0.5,
+    "minRatio": 0.42389562394532926,
+    "maxRatio": 0.6,
+    "side": 510,
+    "src": "/brasil-burguer/loader/telas-v4/vertical.mp4"
+  },
+  {
+    "name": "vertical-larga",
+    "width": 720,
+    "height": 1000,
+    "ratio": 0.72,
+    "minRatio": 0.6,
+    "maxRatio": 0.848528137423857,
+    "side": 568,
+    "src": "/brasil-burguer/loader/telas-v4/vertical-larga.mp4"
+  },
+  {
+    "name": "quadrada",
+    "width": 960,
+    "height": 960,
+    "ratio": 1.0,
+    "minRatio": 0.848528137423857,
+    "maxRatio": 1.2,
+    "side": 712,
+    "src": "/brasil-burguer/loader/telas-v4/quadrada.mp4"
+  },
+  {
+    "name": "desktop",
+    "width": 1152,
+    "height": 800,
+    "ratio": 1.44,
+    "minRatio": 1.2,
+    "maxRatio": 1.697056274847714,
+    "side": 590,
+    "src": "/brasil-burguer/loader/telas-v4/desktop.mp4"
+  },
+  {
+    "name": "horizontal",
+    "width": 1280,
+    "height": 640,
+    "ratio": 2.0,
+    "minRatio": 1.697056274847714,
+    "maxRatio": 2.4,
+    "side": 444,
+    "src": "/brasil-burguer/loader/telas-v4/horizontal.mp4"
+  },
+  {
+    "name": "larga",
+    "width": 1440,
+    "height": 500,
+    "ratio": 2.88,
+    "minRatio": 2.4,
+    "maxRatio": 3.394112549695428,
+    "side": 336,
+    "src": "/brasil-burguer/loader/telas-v4/larga.mp4"
+  },
+  {
+    "name": "ultralarga",
+    "width": 1600,
+    "height": 400,
+    "ratio": 4.0,
+    "minRatio": 3.394112549695428,
+    "maxRatio": 6,
+    "side": 178,
+    "src": "/brasil-burguer/loader/telas-v4/ultralarga.mp4"
+  }
+]

@@ -1,0 +1,41 @@
+.storefront .beverage-group {
+  margin: 12px 0;
+  overflow: hidden;
+  border: 1px solid #eadbcb;
+  border-radius: 15px;
+  background: #fffefa;
+}
+.storefront .beverage-group>summary {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  min-height: 82px;
+  padding: 17px;
+  cursor: pointer;
+  list-style: none;
+}
+.storefront .beverage-group>summary::-webkit-details-marker { display: none; }
+.storefront .beverage-group>summary>span:nth-child(2) { flex: 1; min-width: 0; }
+.storefront .beverage-group strong { font-size: 14px; }
+.storefront .beverage-group small { display: block; margin-top: 5px; color: #8c7561; font-size: 11px; }
+.storefront .beverage-group-icon { display: grid; place-items: center; width: 43px; height: 43px; flex-shrink: 0; border-radius: 12px; background: #fff0df; color: #b75b29; }
+.storefront .beverage-group>summary>svg { color: #ad683f; transition: transform .2s; }
+.storefront .beverage-group[open]>summary { background: #fff5e9; border-bottom: 1px solid #eadbcb; }
+.storefront .beverage-group[open]>summary>svg { transform: rotate(180deg); }
+.storefront .beverage-group>summary:focus-visible { outline: 2px solid #cc591e; outline-offset: -3px; }
+.storefront .beverage-options { padding: 0 16px; }
+.storefront .beverage-options .compact-product,
+.storefront .beverage-options .compact-product.has-photo { min-height: 100px; padding: 17px 0; gap: 12px; }
+.storefront .beverage-options .compact-product.has-photo { grid-template-columns: 128px minmax(0,1fr) auto; min-height: 154px; }
+.storefront .beverage-options .accompaniment-photo { width: 128px; height: 128px; grid-row: auto; }
+.storefront .beverage-options .accompaniment-photo.is-drink img { width: 100%; }
+.storefront .beverage-options .compact-product .counter { grid-column: auto; justify-self: end; align-self: center; }
+.storefront .beverage-options .compact-product-info h5 { font-size: 13px; }
+.storefront .beverage-options .compact-product-price>strong { font-size: 14px; }
+@media(max-width:600px) {
+  .storefront .beverage-group>summary { padding: 14px; gap: 10px; }
+  .storefront .beverage-options { padding: 0 12px; }
+  .storefront .beverage-options .compact-product.has-photo { grid-template-columns: 88px minmax(0,1fr); min-height: 128px; }
+  .storefront .beverage-options .accompaniment-photo { width: 88px; height: 88px; grid-row: 1/3; }
+  .storefront .beverage-options .compact-product.has-photo .counter { grid-column: 2; justify-self: start; }
+}

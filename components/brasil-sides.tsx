@@ -1,0 +1,7 @@
+import Image from "next/image";
+import { ArrowUpRight } from "lucide-react";
+import { brasilMoney, type BrasilProduct } from "@/domain/brasil-cart";
+
+export function BrasilSides({ products, onFilter }: { products: readonly BrasilProduct[]; onFilter: (category: string) => void }) {
+  return <section id="acompanhamentos" className="bb-sides" aria-labelledby="bb-sides-title"><div className="container bb-sides-inner"><div className="bb-sides-art"><span aria-hidden="true">BORA<br/>DE BATATA?</span><Image src="/brasil-burguer/produtos/batata-grande-cheddar-bacon.png" width={1254} height={1254} sizes="(max-width:760px) 90vw, 600px" alt="Batata grande com cheddar e bacon"/></div><div className="bb-sides-copy"><span className="br-kicker">O ACOMPANHAMENTO TAMBÉM É PROTAGONISTA</span><h2 id="bb-sides-title">TEM ESPAÇO<br/>PRA MAIS<br/><span>CAPRICHO.</span></h2><p>Mini, média ou grande. Douradinha, com cheddar ou com aquela combinação de cheddar e bacon. Escolha a sua companhia favorita.</p><div className="bb-fries-prices">{["mini", "media", "grande"].map((size, index) => { const product = products.find(item => item.id === `batata-${size}`)!; return <div key={size}><span>{["MINI", "MÉDIA", "GRANDE"][index]}</span><small>a partir de</small><strong>{brasilMoney(product.price)}</strong></div>; })}</div><a href="#cardapio" className="bb-primary-link" onClick={() => onFilter("Batatas")}>Escolher minha batata <ArrowUpRight size={20}/></a></div></div></section>;
+}

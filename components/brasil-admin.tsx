@@ -1,0 +1,52 @@
+'use client';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { ArrowUpRight, Bell, BookOpen, ClipboardList, LayoutDashboard, Package, Settings2, TrendingUp, Users, RefreshCw, Check, LogOut } from 'lucide-react';
+import { BrandLogo } from './brand-logo';
+import { BrasilDialog } from './brasil-dialog';
+import { BrasilAdminOrders } from './brasil-admin-orders';
+import { AdminOverview, AdminProducts, AdminStock, AdminPrices, AdminCustomers, AdminFinance } from './brasil-admin-views';
+import { useBrasilOrderSound } from './use-brasil-order-sound';
+import { orderNumber, type BrasilOrder, type OrderStatus } from '@/domain/brasil-checkout';
+import { orderDate, type BrasilDashboard } from '@/domain/brasil-admin';
+import { createBrasilSubmission, type FinanceDraft } from '@/domain/brasil-submission';
+import '@/app/brasil-admin.css';
+
+const sections={dashboard:{label:'Visão geral',icon:LayoutDashboard,description:'O movimento da Brasil Burguer, em um só lugar.'},pedidos:{label:'Pedidos',icon:ClipboardList,description:'Da chegada do pedido até a entrega.'},cardapio:{label:'Cardápio',icon:BookOpen,description:'Receitas prontas, fotos e disponibilidade.'},estoque:{label:'Estoque',icon:Package,description:'Controle os produtos por unidade ou porção.'},financeiro:{label:'Financeiro',icon:TrendingUp,description:'Vendas concluídas e movimentações do caixa.'},clientes:{label:'Clientes',icon:Users,description:'Contatos e histórico das compras concluídas.'},precos:{label:'Preços e entrega',icon:Settings2,description:'Preços individuais e taxa de entrega.'},notificacoes:{label:'Notificações',icon:Bell,description:'Avisos de pedidos neste navegador.'}};
+type Section=keyof typeof sections;
+export type AdminMutation=(input:Record<string,unknown>)=>Promise<boolean>;
+export function BrasilAdmin({canLogout=false}:{canLogout?:boolean}){
+ const [data,setData]=useState<BrasilDashboard|null>(null),[tab,setTab]=useState<Section>('dashboard'),[busy,setBusy]=useState(false),[error,setError]=useState(''),[notice,setNotice]=useState(''),[updated,setUpdated]=useState(''),[connected,setConnected]=useState(false),[cancel,setCancel]=useState<BrasilOrder|null>(null),[ack,setAck]=useState<string[]>([]);
+ const heading=useRef<HTMLHeadingElement>(null),pending=useRef(false),mutating=useRef(false),generation=useRef(0);
+ const [loadError,setLoadError]=useState(''),[needsLogin,setNeedsLogin]=useState(false);
+ async function signOut(){if(busy||financeSubmission.pending)return;try{const response=await fetch('/api/brasil/auth/sign-out',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'});if(!response.ok)throw new Error();window.location.assign('/admin/login');}catch{setError('Não foi possível sair. Tente novamente.');}} 
+ const [financeSubmission]=useState(()=>createBrasilSubmission<FinanceDraft,{ok:boolean}>());
+ const unseen=(data?.orders??[]).filter(o=>o.status==='received'&&!ack.includes(o.id)).map(o=>o.id);
+ const sound=useBrasilOrderSound(unseen);
+ const load=useCallback(async(signal?:AbortSignal)=>{
+  if(pending.current||mutating.current)return;pending.current=true;const version=generation.current;
+  try{const response=await fetch('/api/brasil/admin',{cache:'no-store',signal}),payload=await response.json() as BrasilDashboard&{error?:string};if(response.status===401)setNeedsLogin(true);if(!response.ok)throw new Error(payload.error||'Não foi possível carregar o painel.');setNeedsLogin(false);if(signal?.aborted||version!==generation.current)return;setData(payload);setConnected(true);setLoadError('');setUpdated(new Date().toISOString());}
+  catch(reason){if(!signal?.aborted&&version===generation.current){setConnected(false);setLoadError(reason instanceof Error?reason.message:'Falha na conexão.');}}
+  finally{pending.current=false;}
+ },[]);
+ useEffect(()=>{const controller=new AbortController();void load(controller.signal);const timer=setInterval(()=>void load(controller.signal),5000);const refresh=()=>{if(document.visibilityState==='visible')void load(controller.signal);};window.addEventListener('focus',refresh);window.addEventListener('online',refresh);document.addEventListener('visibilitychange',refresh);try{const ids=JSON.parse(localStorage.getItem('brasil-ack-v1')||'[]');if(Array.isArray(ids))setAck(ids.filter(id=>typeof id==='string'));}catch{}return()=>{controller.abort();clearInterval(timer);window.removeEventListener('focus',refresh);window.removeEventListener('online',refresh);document.removeEventListener('visibilitychange',refresh);};},[load]);
+ useEffect(()=>{const section=new URLSearchParams(location.search).get('section');if(section&&Object.hasOwn(sections,section))setTab(section as Section);},[]);
+ function acknowledge(ids:string[]){setAck(current=>{const next=[...new Set([...current,...ids])].slice(-2000);try{localStorage.setItem('brasil-ack-v1',JSON.stringify(next));}catch{}return next;});}
+ async function write(url:string,method:string,input:Record<string,unknown>){if(mutating.current)return false;mutating.current=true;generation.current++;setBusy(true);setError('');setNotice('');let ok=false;try{const response=await fetch(url,{method,headers:{'Content-Type':'application/json'},body:JSON.stringify(input)}),payload=await response.json() as {error?:string};if(!response.ok)throw new Error(payload.error||'Não foi possível salvar.');setNotice('Alteração salva.');ok=true;}catch(reason){setError(reason instanceof Error?reason.message:'Não foi possível salvar.');}finally{mutating.current=false;setBusy(false);await load();}return ok;}
+ const mutate:AdminMutation=input=>write('/api/brasil/admin','POST',input);
+ async function status(id:string,status:OrderStatus){const ok=await write(`/api/brasil/admin/orders/${id}`,'PATCH',{status});if(ok)acknowledge([id]);return ok;}
+ function navigate(section:Section){setTab(section);setNotice('');history.replaceState(null,'',`/admin?section=${section}`);window.scrollTo({top:0});requestAnimationFrame(()=>heading.current?.focus({preventScroll:true}));}
+ const active=data?.orders.filter(o=>!['completed','cancelled'].includes(o.status)).length??0;
+ return <div className="ba-app"><aside className="ba-sidebar"><a className="ba-brand" href="/" aria-label="Brasil Burguer, ver site"><BrandLogo/></a><span className="ba-sidebar-label">PAINEL DA LOJA</span><nav aria-label="Navegação do admin">{Object.entries(sections).map(([id,{label,icon:Icon}])=><button key={id} aria-current={tab===id?'page':undefined} onClick={()=>navigate(id as Section)}><Icon size={18}/><span>{label}</span>{id==='pedidos'&&active>0&&<b>{active}</b>}</button>)}</nav><a className="ba-store-link" href="/">Ver cardápio <ArrowUpRight size={16}/></a><small>Brasil Burguer · gestão local</small></aside><main className="ba-main"><header className="ba-topbar"><span>Gestão <i>/</i> <b>{sections[tab].label}</b></span><div><span className={`ba-connection ${connected?'is-connected':''}`}><i/>{connected?'Atualizado ao vivo':'Conectando…'}</span><button aria-label="Atualizar painel" onClick={()=>{setError('');void load();}}><RefreshCw size={17}/></button>{needsLogin&&<a href="/admin/login" target="_blank" rel="noopener noreferrer" className="ba-reauth">Entrar novamente</a>}{canLogout&&<button type="button" aria-label="Sair do admin" title="Sair do admin" onClick={()=>void signOut()} disabled={busy||!!financeSubmission.pending}><LogOut size={17}/></button>}</div></header><div className="ba-content"><div className="ba-page-title"><span>BRASIL BURGUER</span><h1 ref={heading} tabIndex={-1}>{sections[tab].label}<em>.</em></h1><p>{sections[tab].description}</p></div>{loadError&&<p className="ba-alert is-error" role="alert">{loadError}<button onClick={()=>void load()}>Tentar novamente</button></p>}{error&&<p className="ba-alert is-error" role="alert">{error}<button onClick={()=>{setError('');void load();}}>Tentar novamente</button></p>}{notice&&<p className="ba-alert" role="status">{notice}</p>}{unseen.length>0&&<div className="ba-new-order"><Bell size={23}/><div><strong>{unseen.length} pedido(s) novo(s)!</strong><p>{sound.enabled?'A sineta avisa até você reconhecer.':'Ative a sineta em Notificações para ouvir os avisos.'}</p></div><button onClick={()=>acknowledge(unseen)}><Check size={16}/>Estou ciente</button></div>}
+ {!data?<p className="ba-empty">Carregando o painel…</p>:<>
+ {tab==='dashboard'&&<AdminOverview data={data} busy={busy} mutate={mutate}/>}
+ {tab==='pedidos'&&<BrasilAdminOrders orders={data.orders} busy={busy} onStatus={status} onCancel={setCancel}/>}
+ {tab==='cardapio'&&<AdminProducts products={data.products} busy={busy} mutate={mutate}/>}
+ {tab==='estoque'&&<AdminStock data={data} busy={busy} mutate={mutate}/>}
+ {tab==='precos'&&<AdminPrices data={data} busy={busy} mutate={mutate} saveFee={amount=>write('/api/brasil/admin/settings','PUT',{deliveryFee:amount})}/>}
+ {tab==='clientes'&&<AdminCustomers orders={data.orders}/>}
+ {tab==='financeiro'&&<AdminFinance data={data} busy={busy} submission={financeSubmission} onRefresh={load}/>}
+ {tab==='notificacoes'&&<section className="ba-panel ba-notifications"><Bell size={30}/><h2>Sineta de pedidos</h2><p>O aviso toca enquanto houver pedidos novos não reconhecidos, com o painel aberto neste navegador.</p><div className="ba-row"><button className="ba-primary" onClick={sound.toggleSound}>{sound.enabled?'Desativar sineta':'Ativar sineta'}</button>{sound.enabled&&<button className="ba-secondary" onClick={sound.unlockSound}>{sound.ready?'Testar sineta':'Liberar som'}</button>}</div><p role="status">{sound.enabled?(sound.ready?'Sineta ativada.':'Toque em Liberar som para permitir o áudio.'):'Sineta desativada.'}</p>{sound.error&&<p role="alert">{sound.error}</p>}<hr/><h3>Avisos com o painel aberto</h3><p>O painel consulta os pedidos a cada 5 segundos. A versão local não envia notificações para aparelhos com o painel fechado.</p></section>}
+ <p className="ba-last-update">{updated&&`Atualizado em ${orderDate(updated)} · a cada 5 segundos`}</p></>}
+ </div></main>{cancel&&<BrasilDialog titleId="ba-cancel-title" label="Fechar cancelamento" className="bb-management-dialog" closeDisabled={busy} onClose={()=>setCancel(null)}><h2 id="ba-cancel-title">Cancelar {orderNumber(cancel.number)}?</h2><p>O pedido será encerrado e as unidades com controle de estoque voltarão ao saldo. Confirme antes de continuar.</p><button className="ba-primary" disabled={busy} onClick={async()=>{if(await status(cancel.id,'cancelled'))setCancel(null);}}>Confirmar cancelamento</button></BrasilDialog>}</div>;
+}
+

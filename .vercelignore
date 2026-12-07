@@ -1,0 +1,13 @@
+.git
+.env*
+.brasil-local
+.sites-runtime
+.codex
+.agents
+.next
+node_modules
+work
+outputs
+tests
+*.log
+public/brasil-burguer/loader/quadros-v1

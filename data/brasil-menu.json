@@ -1,0 +1,170 @@
+[
+  {
+    "id": "x-salada",
+    "name": "X-Salada",
+    "category": "Clássicos",
+    "price": 1200,
+    "ingredients": "Pão, carne, queijo, presunto, salada e molho.",
+    "image": "/brasil-burguer/produtos/x-salada.png"
+  },
+  {
+    "id": "x-calabresa",
+    "name": "X-Calabresa",
+    "category": "Clássicos",
+    "price": 1700,
+    "ingredients": "Pão, carne, queijo, presunto, calabresa, batata palha e molho.",
+    "image": "/brasil-burguer/produtos/x-calabresa.png"
+  },
+  {
+    "id": "x-bacon",
+    "name": "X-Bacon",
+    "category": "Clássicos",
+    "price": 2200,
+    "ingredients": "Pão, carne, queijo, presunto, bacon, cheddar, ovo, batata palha, tomate, alface e molho.",
+    "image": "/brasil-burguer/produtos/x-bacon.png"
+  },
+  {
+    "id": "x-tudo",
+    "name": "X-Tudo",
+    "category": "Clássicos",
+    "price": 2700,
+    "ingredients": "Pão, carne, bacon, calabresa, ovo, batata palha, catupiry, presunto, queijo, alface, tomate e molho.",
+    "image": "/brasil-burguer/produtos/x-tudo.png"
+  },
+  {
+    "id": "distrito-federal",
+    "name": "Distrito Federal",
+    "category": "Artesanais",
+    "price": 1700,
+    "ingredients": "Pão, blend, queijo cheddar, alface, tomate e molho.",
+    "image": "/brasil-burguer/produtos/distrito-federal.png"
+  },
+  {
+    "id": "distrito-federal-duplo",
+    "name": "Distrito Federal Duplo",
+    "category": "Artesanais",
+    "price": 2700,
+    "ingredients": "Pão, 2 blends, 2 queijos cheddar, alface, tomate e molho.",
+    "image": "/brasil-burguer/produtos/distrito-federal-duplo.png"
+  },
+  {
+    "id": "sergipe",
+    "name": "Sergipe",
+    "category": "Artesanais",
+    "price": 2000,
+    "ingredients": "Pão, blend, presunto, queijo, calabresa, alface, tomate e molho.",
+    "image": "/brasil-burguer/produtos/sergipe.png"
+  },
+  {
+    "id": "alagoas",
+    "name": "Alagoas",
+    "category": "Artesanais",
+    "price": 2200,
+    "ingredients": "Pão, blend, queijo cheddar, catupiry, bacon e molho.",
+    "image": "/brasil-burguer/produtos/alagoas.png"
+  },
+  {
+    "id": "alagoas-duplo",
+    "name": "Alagoas Duplo",
+    "category": "Artesanais",
+    "price": 3300,
+    "ingredients": "Pão, 2 blends, 2 queijos cheddar, 2 bacon, catupiry e molho.",
+    "image": "/brasil-burguer/produtos/alagoas-duplo.png"
+  },
+  {
+    "id": "santa-catarina",
+    "name": "Santa Catarina",
+    "category": "Artesanais",
+    "price": 2799,
+    "ingredients": "Pão, blend, queijo musarela, bacon, cebola caramelizada, cebola roxa, alface, tomate e molho.",
+    "image": "/brasil-burguer/produtos/santa-catarina.png"
+  },
+  {
+    "id": "rio-de-janeiro",
+    "name": "Rio de Janeiro",
+    "category": "Artesanais",
+    "price": 2799,
+    "ingredients": "Pão, blend, presunto, queijo, calabresa, ovo, bacon, alface, tomate e molho.",
+    "image": "/brasil-burguer/produtos/rio-de-janeiro.png"
+  },
+  {
+    "id": "rio-de-janeiro-duplo",
+    "name": "Rio de Janeiro Duplo",
+    "category": "Artesanais",
+    "price": 3799,
+    "ingredients": "Pão, 2 blends, 2 calabresas, 2 bacon, presunto, queijo, ovo, alface, tomate e molho.",
+    "image": "/brasil-burguer/produtos/rio-de-janeiro-duplo.png"
+  },
+  {
+    "id": "batata-mini",
+    "name": "Batata Mini",
+    "category": "Batatas",
+    "price": 800,
+    "ingredients": "Batata frita.",
+    "image": "/brasil-burguer/produtos/batata-mini.png"
+  },
+  {
+    "id": "batata-mini-cheddar",
+    "name": "Batata Mini + Cheddar",
+    "category": "Batatas",
+    "price": 1000,
+    "ingredients": "Batata frita, cheddar.",
+    "image": "/brasil-burguer/produtos/batata-mini-cheddar.png"
+  },
+  {
+    "id": "batata-mini-cheddar-bacon",
+    "name": "Batata Mini + Cheddar e Bacon",
+    "category": "Batatas",
+    "price": 1200,
+    "ingredients": "Batata frita, cheddar e bacon.",
+    "image": "/brasil-burguer/produtos/batata-mini-cheddar-bacon.png"
+  },
+  {
+    "id": "batata-media",
+    "name": "Batata Média",
+    "category": "Batatas",
+    "price": 1500,
+    "ingredients": "Batata frita.",
+    "image": "/brasil-burguer/produtos/batata-media.png"
+  },
+  {
+    "id": "batata-media-cheddar",
+    "name": "Batata Média + Cheddar",
+    "category": "Batatas",
+    "price": 1800,
+    "ingredients": "Batata frita, cheddar.",
+    "image": "/brasil-burguer/produtos/batata-media-cheddar.png"
+  },
+  {
+    "id": "batata-media-cheddar-bacon",
+    "name": "Batata Média + Cheddar e Bacon",
+    "category": "Batatas",
+    "price": 2000,
+    "ingredients": "Batata frita, cheddar e bacon.",
+    "image": "/brasil-burguer/produtos/batata-media-cheddar-bacon.png"
+  },
+  {
+    "id": "batata-grande",
+    "name": "Batata Grande",
+    "category": "Batatas",
+    "price": 2500,
+    "ingredients": "Batata frita.",
+    "image": "/brasil-burguer/produtos/batata-grande.png"
+  },
+  {
+    "id": "batata-grande-cheddar",
+    "name": "Batata Grande + Cheddar",
+    "category": "Batatas",
+    "price": 2800,
+    "ingredients": "Batata frita, cheddar.",
+    "image": "/brasil-burguer/produtos/batata-grande-cheddar.png"
+  },
+  {
+    "id": "batata-grande-cheddar-bacon",
+    "name": "Batata Grande + Cheddar e Bacon",
+    "category": "Batatas",
+    "price": 3000,
+    "ingredients": "Batata frita, cheddar e bacon.",
+    "image": "/brasil-burguer/produtos/batata-grande-cheddar-bacon.png"
+  }
+]
